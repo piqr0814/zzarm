@@ -1,0 +1,31 @@
+{
+  "image": "/home/zza/ros2_work/src/armor_detector/data/offline_armor_720x432.jpg",
+  "width": 720,
+  "height": 432,
+  "mode": "deep_learning",
+  "elapsed_ms": 14.9825,
+  "stages": [
+    {"stage": "raw_anchors", "count": 6300},
+    {"stage": "conf_filtered", "count": 3},
+    {"stage": "color_and_bounds_valid", "count": 3},
+    {"stage": "final_nms", "count": 2}
+  ],
+  "armors": [
+    {
+      "color": 0,
+      "color_name": "RED",
+      "source": "dl",
+      "confidence": 0.9551,
+      "refined_by_traditional": false,
+      "corners": [{"x": 291.6562, "y": 127.1250}, {"x": 354.9375, "y": 127.8281}, {"x": 354.3750, "y": 152.7188}, {"x": 291.0938, "y": 151.8750}]
+    },
+    {
+      "color": 1,
+      "color_name": "BLUE",
+      "source": "dl",
+      "confidence": 0.9312,
+      "refined_by_traditional": false,
+      "corners": [{"x": 596.8125, "y": 96.1875}, {"x": 623.2500, "y": 96.0469}, {"x": 622.6875, "y": 106.8750}, {"x": 596.2500, "y": 107.0156}]
+    }
+  ]
+}

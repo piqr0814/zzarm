@@ -1,0 +1,11 @@
+{
+  "mode": "hybrid",
+  "header": {
+    "stamp_sec": 1797065364,
+    "stamp_nanosec": 205313552,
+    "frame_id": "hik_camera_optical_frame"
+  },
+  "armors": [
+    {"color": 0, "corners": [{"x": 619.5000, "y": 521.0000}, {"x": 1019.2462, "y": 510.9323}, {"x": 1027.9260, "y": 667.1692}, {"x": 619.5000, "y": 680.0000}]}
+  ]
+}

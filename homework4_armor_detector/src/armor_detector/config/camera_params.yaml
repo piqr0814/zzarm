@@ -1,0 +1,54 @@
+# 实机工业相机（如海康 MV-CS016-10UC 1440x1080，短曝光 2000~5000 us）专用参数
+# 相比 720x432 离线图的主要差异：
+# 1. 分辨率提升约 2 倍，min_light_length 从 8.0 提高至 14.0（过滤远景小噪点，保留 8m 内装甲板）
+# 2. 建议搭配短曝光（exposure_us=2500~4000），若现场环境较暗可适当下调 binary_threshold 与 pattern_min_p95
+mode: "hybrid"  # traditional | deep_learning | hybrid
+
+traditional:
+  binary_threshold: 120.0
+  enable_morph: false
+  morph_kernel_size: 3
+
+  min_contour_points: 6
+  min_light_length: 14.0
+  min_light_width: 1.5
+  min_light_ratio: 1.5
+  max_light_ratio: 16.0
+  max_light_tilt_deg: 35.0
+  color_diff_threshold: 18.0
+  color_sample_pad: 2
+
+  enable_subpixel_endpoint: true
+  gradient_threshold_ratio: 0.45
+
+  max_len_ratio: 1.8
+  max_angle_diff_deg: 20.0
+  max_y_diff_ratio: 0.65
+  min_armor_ratio: 1.1
+  max_armor_ratio: 4.8
+  max_armor_tilt_deg: 25.0
+  max_rect_error_deg: 25.0
+
+  enable_pattern_check: true
+  pattern_min_p95: 55.0        # 短曝光下反光数字贴纸会比长曝光暗，故适度放宽至 55
+  pattern_min_contrast: 30.0
+  pattern_min_fg_ratio: 0.10
+  pattern_max_fg_ratio: 0.80
+  pattern_min_grad: 35.0
+  pattern_max_mean_gray: 215.0
+
+deep_learning:
+  model_path: "models/infantry_v8n_fp16.onnx"
+  conf_threshold: 0.45
+  nms_threshold: 0.45
+  num_threads: 4
+  pad_value: 114
+  filter_purple: true
+
+hybrid:
+  roi_expand_x: 0.35
+  roi_expand_y: 0.55
+  roi_binary_threshold: 110.0
+  max_refine_shift_ratio: 0.35
+  max_refine_shift_px: 18.0
+  min_roi_light_length: 8.0

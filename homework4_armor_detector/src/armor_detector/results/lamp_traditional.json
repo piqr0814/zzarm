@@ -1,0 +1,16 @@
+{
+  "image": "/home/zza/ros2_work/src/armor_detector/data/negative_fluorescent_lamp.png",
+  "width": 1440,
+  "height": 1080,
+  "mode": "traditional",
+  "elapsed_ms": 2.5674,
+  "stages": [
+    {"stage": "threshold_contours", "count": 1},
+    {"stage": "single_lightbars", "count": 0},
+    {"stage": "geometric_pairs", "count": 0},
+    {"stage": "pattern_verified", "count": 0},
+    {"stage": "final_armors", "count": 0}
+  ],
+  "armors": [
+  ]
+}

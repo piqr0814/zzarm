@@ -1,0 +1,16 @@
+{
+  "image": "/home/zza/ros2_work/src/armor_detector/data/user_attached_test.jpg",
+  "width": 1024,
+  "height": 1024,
+  "mode": "hybrid",
+  "elapsed_ms": 16.4379,
+  "stages": [
+    {"stage": "raw_anchors", "count": 6300},
+    {"stage": "conf_filtered", "count": 0},
+    {"stage": "color_and_bounds_valid", "count": 0},
+    {"stage": "final_nms", "count": 0},
+    {"stage": "hybrid_roi_refined", "count": 0}
+  ],
+  "armors": [
+  ]
+}

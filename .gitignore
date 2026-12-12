@@ -1,6 +1,8 @@
 build/
 install/
 log/
+__pycache__/
+*.pyc
 *.tar.gz
 *.zip
 .DS_Store
