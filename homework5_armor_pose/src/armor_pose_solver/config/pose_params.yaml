@@ -1,0 +1,6 @@
+armor_geometry:
+  small_width_m: 0.135
+  small_height_m: 0.055
+  large_width_m: 0.230
+  large_height_m: 0.055
+  auto_large_ratio_thresh: 3.2

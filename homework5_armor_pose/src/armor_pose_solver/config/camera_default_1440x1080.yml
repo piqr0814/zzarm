@@ -1,0 +1,23 @@
+%YAML:1.0
+---
+# 参考/仿真内参模板（海康 MV-CS016-10UC 1440x1080 典型 8mm 镜头量级）。
+# 明日实机请使用 calibrate_camera_cli 生成真实标定文件并替换 camera.yml！
+image_width: 1440
+image_height: 1080
+camera_matrix: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 1.6670000000000000e+03, 0., 7.2000000000000000e+02,
+           0., 1.6670000000000000e+03, 5.4000000000000000e+02,
+           0., 0., 1. ]
+distortion_coefficients: !!opencv-matrix
+   rows: 5
+   cols: 1
+   dt: d
+   data: [ 0., 0., 0., 0., 0. ]
+board_cols: 9
+board_rows: 6
+square_size_m: 2.5000000000000001e-02
+calib_rms: 0.
+holdout_rms: 0.
