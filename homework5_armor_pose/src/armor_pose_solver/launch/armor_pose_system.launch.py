@@ -27,6 +27,8 @@ def generate_launch_description():
     pose_cfg_arg = DeclareLaunchArgument("pose_config", default_value=default_pose_cfg)
     exposure_arg = DeclareLaunchArgument("exposure_us", default_value="3000.0")
     gain_arg = DeclareLaunchArgument("gain", default_value="8.0")
+    reverse_xy_arg = DeclareLaunchArgument("reverse_xy", default_value="false")
+    workers_arg = DeclareLaunchArgument("worker_threads", default_value="4")
     mock_img_arg = DeclareLaunchArgument("mock_image", default_value=default_mock_img)
 
     cam_cfg = LaunchConfiguration("camera")
@@ -40,7 +42,7 @@ def generate_launch_description():
         parameters=[{
             "exposure_us": LaunchConfiguration("exposure_us"),
             "gain": LaunchConfiguration("gain"),
-            "timer_period_ms": 15,
+            "reverse_xy": LaunchConfiguration("reverse_xy"),
         }],
     )
 
@@ -53,7 +55,7 @@ def generate_launch_description():
         parameters=[{
             "exposure_us": LaunchConfiguration("exposure_us"),
             "gain": LaunchConfiguration("gain"),
-            "timer_period_ms": 15,
+            "reverse_xy": LaunchConfiguration("reverse_xy"),
         }],
     )
 
@@ -77,6 +79,7 @@ def generate_launch_description():
         parameters=[{
             "config_path": LaunchConfiguration("det_config"),
             "mode": LaunchConfiguration("mode"),
+            "worker_threads": LaunchConfiguration("worker_threads"),
         }],
     )
 
@@ -100,6 +103,8 @@ def generate_launch_description():
         pose_cfg_arg,
         exposure_arg,
         gain_arg,
+        reverse_xy_arg,
+        workers_arg,
         mock_img_arg,
         hik_node,
         mv_node,

@@ -1,3 +1,8 @@
+/**
+ * @file config.hpp
+ * @brief armor_core 检测器配置结构体定义与 YAML 参数加载接口（零 ROS 依赖）
+ */
+
 #ifndef ARMOR_CORE_CONFIG_HPP
 #define ARMOR_CORE_CONFIG_HPP
 
@@ -23,7 +28,9 @@ struct TraditionalParams {
     double color_diff_threshold = 20.0;
     int color_sample_pad = 2;
 
-    // 沿主轴灰度梯度端点细化（缓解高阈值造成的灯条端点收缩）
+    // 鲁棒性增强开关：主轴直线拟合 / 抗过曝去白芯光晕判色 / 沿主轴灰度梯度端点细化
+    bool enable_pca_axis = true;
+    bool enable_halo_color = true;
     bool enable_subpixel_endpoint = true;
     double gradient_threshold_ratio = 0.45;
 
@@ -38,6 +45,7 @@ struct TraditionalParams {
 
     // 内部数字图案独立证据（用于排除无图案的场地灯柱与双光斑干扰）
     bool enable_pattern_check = true;
+    bool enable_pattern_stretch = true;  ///< 暗室低曝光下对内部数字贴纸做对比度拉伸
     double pattern_min_p95 = 90.0;
     double pattern_min_contrast = 45.0;
     double pattern_min_fg_ratio = 0.12;
@@ -54,6 +62,8 @@ struct DeepLearningParams {
     int num_threads = 4;
     int pad_value = 114;
     bool filter_purple = true;
+    bool enable_180_fallback = true;     ///< 原图无目标时自动旋转 180° 补检倒置装甲板
+    double border_clamp_margin_px = 10.0; ///< 画面边缘角点外扩容差像素，避免贴边目标误丢弃
 };
 
 /// 混合模式（深度学习定位 + 局部 ROI 传统精定点）参数
@@ -64,6 +74,7 @@ struct HybridParams {
     double max_refine_shift_ratio = 0.35;
     double max_refine_shift_px = 12.0;
     double min_roi_light_length = 5.0;
+    bool enable_halo_color_verify = true; ///< 精修时用物理光晕红蓝差交叉纠偏模型逆光误判色
 };
 
 /// 总配置结构

@@ -1,3 +1,13 @@
+/**
+ * @file pnp_solver.cpp
+ * @brief 无状态单目装甲板 PnP 位姿解算器实现（零 ROS 依赖）
+ *
+ * 设计要点：
+ *  1. 使用 cv::SOLVEPNP_IPPE 获取共面四点在平面透视下的双候选解（规避 OpenCV IPPE_SQUARE 对 Y 轴向上的硬编码假设）；
+ *  2. 分别对相机前方 (tz > 0.05 m) 的候选解调用 solvePnPRefineLM 做非线性最小二乘精修；
+ *  3. 优先选取正面朝向相机 (R_zz > 0) 且用 projectPoints 显式重算像素 RMS 最小的解，防止镜像翻面。
+ */
+
 #include "pose_core/pnp_solver.hpp"
 
 #include <opencv2/calib3d.hpp>

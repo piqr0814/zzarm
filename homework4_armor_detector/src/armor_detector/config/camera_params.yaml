@@ -1,7 +1,7 @@
 # 实机工业相机（如海康 MV-CS016-10UC 1440x1080，短曝光 2000~5000 us）专用参数
 # 相比 720x432 离线图的主要差异：
 # 1. 分辨率提升约 2 倍，min_light_length 从 8.0 提高至 14.0（过滤远景小噪点，保留 8m 内装甲板）
-# 2. 建议搭配短曝光（exposure_us=2500~4000），若现场环境较暗可适当下调 binary_threshold 与 pattern_min_p95
+# 2. 建议搭配短曝光（exposure_us=2500~4000），启用去白芯光晕判色、数字拉伸、边缘容错与 180° 倒置补检
 mode: "hybrid"  # traditional | deep_learning | hybrid
 
 traditional:
@@ -18,6 +18,8 @@ traditional:
   color_diff_threshold: 18.0
   color_sample_pad: 2
 
+  enable_pca_axis: true         # 用 fitLine 主轴配合轮廓投影端点，减轻毛刺对斜率的影响
+  enable_halo_color: true       # 剔除过曝白芯像素后仅用周边光晕计算 R-B
   enable_subpixel_endpoint: true
   gradient_threshold_ratio: 0.45
 
@@ -30,7 +32,8 @@ traditional:
   max_rect_error_deg: 25.0
 
   enable_pattern_check: true
-  pattern_min_p95: 55.0        # 短曝光下反光数字贴纸会比长曝光暗，故适度放宽至 55
+  enable_pattern_stretch: true  # 暗室短曝光下对内部数字块做分位数对比度拉伸
+  pattern_min_p95: 55.0
   pattern_min_contrast: 30.0
   pattern_min_fg_ratio: 0.10
   pattern_max_fg_ratio: 0.80
@@ -44,6 +47,8 @@ deep_learning:
   num_threads: 4
   pad_value: 114
   filter_purple: true
+  enable_180_fallback: true     # 正向无目标时自动旋转 180° 补检倒置装甲板
+  border_clamp_margin_px: 10.0  # 允许贴边角点小幅外溢后限幅回图像内
 
 hybrid:
   roi_expand_x: 0.35
@@ -52,3 +57,4 @@ hybrid:
   max_refine_shift_ratio: 0.35
   max_refine_shift_px: 18.0
   min_roi_light_length: 8.0
+  enable_halo_color_verify: true # 用物理光晕 R-B 交叉核验并纠偏强逆光下模型的色标误判

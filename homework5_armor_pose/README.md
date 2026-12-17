@@ -30,9 +30,9 @@ source install/setup.bash
   --cols 9 --rows 6 --square-mm 24.0 \
   --out-yaml src/armor_pose_solver/config/camera.yml --out-debug-dir /tmp/calib_debug
 ```
-* 终端 1（一键启动相机 + 识别 + PnP 解算）：
+* 终端 1（一键启动相机 + 识别 + PnP 解算，默认 4 Worker 并行）：
 ```bash
-ros2 launch armor_pose_solver armor_pose_system.launch.py camera:=hik mode:=hybrid exposure_us:=3000.0 gain:=8.0
+ros2 launch armor_pose_solver armor_pose_system.launch.py camera:=hik mode:=hybrid exposure_us:=3000.0 gain:=8.0 worker_threads:=4
 ```
 * 终端 2（查看同帧红蓝重投影调试图与位姿数据）：
 ```bash
@@ -55,7 +55,8 @@ ros2 service call /armor_pose/save_sample std_srvs/srv/Trigger "{}"
 * 话题发布：`/armor_pose/poses`（`ArmorPoseArray`，透传原图时间戳与 `frame_id`，无目标发空数组 `poses: []`）；`/armor_pose/debug_image`（同帧红圈实测点、蓝点重投影点与 `X(R)/Y(G)/Z(B)` 三轴）
 
 ## 5. 标定参数与实测数据
-* **海康相机标定（`1440×1080`，`square=24.0 mm`）**：训练集有效 `36 / 37` 张，`Calib RMS = 0.3538 px`；独立留出验证集 `12` 张，`Holdout RMS = 0.3053 px`（`0.2588 ~ 0.4194 px`）。
+* **标定板规格与采集范围**：9×6 内角点、打印实测方格 `24.0 mm`；手持标定板在 `0.35 ~ 0.90 m` 距离范围、正对及 Yaw/Pitch ±20°~40°、Roll ±15°~30° 倾斜姿态下覆盖画面中下部及四角采集（`1440×1080`）。
+* **重投影误差记录**：标定集有效 `36 / 37` 张，`Calib RMS = 0.3538 px`；独立留出集 `12` 张均值 **`Holdout RMS = 0.3053 px`**（代表帧：`holdout_000: 0.2654 px`、`holdout_003: 0.2834 px`、`holdout_006: 0.4142 px`、`holdout_009: 0.2839 px`）。
 * **内参结果（`src/armor_pose_solver/config/camera.yml`）**：`fx = 1796.17`，`fy = 1793.89`，`cx = 743.87`，`cy = 535.52`，畸变系数 `[-0.07594, 0.03008, -0.00058, 0.00352, 0.27524]`。
 * **四工况卷尺对照（基准：镜头前端面至装甲板中心，工况 1 离线复算与在线偏差 `0.000000 m`）**：
 
@@ -76,4 +77,4 @@ ros2 service call /armor_pose/save_sample std_srvs/srv/Trigger "{}"
 ## 7. 误差与边界分析
 * **基准与光晕偏置**：卷尺贴在镜头外壳前端，PnP 解算原点在镜头内部光心，两者存在固定厘米级基准偏置；近/中距离正对误差均在 1% 以内。
 * **画面极端边缘**：工况 3、4 位于画面最右上/上边缘（标定九宫格上行覆盖较少区域），加上手拉卷尺斜向测量偏差，欧氏距离误差约 5%，但重投影 RMS 仍保持 `0.92~1.26 px`，三轴方向无跳变。
-* **逆光与色偏**：工况 2 窗边强逆光下灯条略微过曝发白导致识别类别误标为 `BLUE`，但不影响四点几何与 PnP 测距精度；若出现 `SOLVEPNP_IPPE_SQUARE` 误用则会坐标系反转，本工程统一使用 `SOLVEPNP_IPPE` 配 Y 轴向下四点并经双分支 LM 精修择优避免翻面。
+* **逆光与色偏**：强逆光下灯条略微过曝发白易导致深度学习颜色误判，现已在混合精修阶段结合窄灯条光晕 `R-B` 投票自动纠偏，不影响四点几何与 PnP 测距精度。

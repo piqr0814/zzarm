@@ -1,3 +1,8 @@
+/**
+ * @file pose_visualizer.cpp
+ * @brief PnP 位姿调试可视化（绘制红圈实测点、蓝点重投影点及物体三维坐标轴）
+ */
+
 #include "pose_core/pose_visualizer.hpp"
 
 #include <opencv2/calib3d.hpp>

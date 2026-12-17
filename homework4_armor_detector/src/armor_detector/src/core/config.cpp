@@ -1,3 +1,8 @@
+/**
+ * @file config.cpp
+ * @brief YAML 检测参数解析实现，支持相对模型路径自动向配置父目录解析
+ */
+
 #include "armor_core/config.hpp"
 
 #include <yaml-cpp/yaml.h>
@@ -68,6 +73,8 @@ DetectorConfig DetectorConfig::loadFromYaml(
         readOptional(t, "color_diff_threshold", cfg.traditional.color_diff_threshold);
         readOptional(t, "color_sample_pad", cfg.traditional.color_sample_pad);
 
+        readOptional(t, "enable_pca_axis", cfg.traditional.enable_pca_axis);
+        readOptional(t, "enable_halo_color", cfg.traditional.enable_halo_color);
         readOptional(t, "enable_subpixel_endpoint", cfg.traditional.enable_subpixel_endpoint);
         readOptional(t, "gradient_threshold_ratio", cfg.traditional.gradient_threshold_ratio);
 
@@ -80,6 +87,7 @@ DetectorConfig DetectorConfig::loadFromYaml(
         readOptional(t, "max_rect_error_deg", cfg.traditional.max_rect_error_deg);
 
         readOptional(t, "enable_pattern_check", cfg.traditional.enable_pattern_check);
+        readOptional(t, "enable_pattern_stretch", cfg.traditional.enable_pattern_stretch);
         readOptional(t, "pattern_min_p95", cfg.traditional.pattern_min_p95);
         readOptional(t, "pattern_min_contrast", cfg.traditional.pattern_min_contrast);
         readOptional(t, "pattern_min_fg_ratio", cfg.traditional.pattern_min_fg_ratio);
@@ -95,6 +103,8 @@ DetectorConfig DetectorConfig::loadFromYaml(
         readOptional(dl, "num_threads", cfg.dl.num_threads);
         readOptional(dl, "pad_value", cfg.dl.pad_value);
         readOptional(dl, "filter_purple", cfg.dl.filter_purple);
+        readOptional(dl, "enable_180_fallback", cfg.dl.enable_180_fallback);
+        readOptional(dl, "border_clamp_margin_px", cfg.dl.border_clamp_margin_px);
 
         if (!cfg.dl.model_path.empty()) {
             std::filesystem::path mp(cfg.dl.model_path);
@@ -118,6 +128,7 @@ DetectorConfig DetectorConfig::loadFromYaml(
         readOptional(h, "max_refine_shift_ratio", cfg.hybrid.max_refine_shift_ratio);
         readOptional(h, "max_refine_shift_px", cfg.hybrid.max_refine_shift_px);
         readOptional(h, "min_roi_light_length", cfg.hybrid.min_roi_light_length);
+        readOptional(h, "enable_halo_color_verify", cfg.hybrid.enable_halo_color_verify);
     }
 
     return cfg;

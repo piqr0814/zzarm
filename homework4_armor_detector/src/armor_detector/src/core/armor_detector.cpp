@@ -1,3 +1,8 @@
+/**
+ * @file armor_detector.cpp
+ * @brief 无状态三模式统一检测入口（传统 / 深度学习 / 混合精定点，零 ROS 依赖）
+ */
+
 #include "armor_core/armor_detector.hpp"
 
 #include <chrono>
@@ -24,7 +29,7 @@ DetectionResult ArmorDetector::detect(const cv::Mat& raw_img) const {
     } else if (config_.mode == DetectMode::DEEP_LEARNING) {
         result = dl_detector_->detect(raw_img);
     } else {
-        // 混合模式：学习模型全局定位 + 局部 ROI 内传统精定点（失败则安全回退至学习四点）
+        // 混合模式：先用学习模型全局定位（含 180° 倒置补检），再在局部 ROI 内调传统灯条精定点并交叉校色
         result = dl_detector_->detect(raw_img);
         int refined_count = 0;
         for (auto& armor : result.armors) {

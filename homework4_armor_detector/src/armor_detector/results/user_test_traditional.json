@@ -1,5 +1,5 @@
 {
-  "image": "/home/zza/ros2_work/src/armor_detector/data/user_attached_test.jpg",
+  "image": "src/armor_detector/data/user_attached_test.jpg",
   "width": 1024,
   "height": 1024,
   "mode": "traditional",

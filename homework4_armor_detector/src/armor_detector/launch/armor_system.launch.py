@@ -43,6 +43,16 @@ def generate_launch_description():
         default_value="8.0",
         description="Manual gain (-1 keeps camera default)",
     )
+    reverse_xy_arg = DeclareLaunchArgument(
+        "reverse_xy",
+        default_value="false",
+        description="Enable hardware X/Y flip (180 deg) on supported cameras",
+    )
+    workers_arg = DeclareLaunchArgument(
+        "worker_threads",
+        default_value="4",
+        description="Number of parallel inference worker threads in armor_detector_node",
+    )
     mock_image_arg = DeclareLaunchArgument(
         "mock_image",
         default_value=default_mock_img,
@@ -60,7 +70,7 @@ def generate_launch_description():
         parameters=[{
             "exposure_us": LaunchConfiguration("exposure_us"),
             "gain": LaunchConfiguration("gain"),
-            "timer_period_ms": 15,
+            "reverse_xy": LaunchConfiguration("reverse_xy"),
         }],
     )
 
@@ -73,7 +83,7 @@ def generate_launch_description():
         parameters=[{
             "exposure_us": LaunchConfiguration("exposure_us"),
             "gain": LaunchConfiguration("gain"),
-            "timer_period_ms": 15,
+            "reverse_xy": LaunchConfiguration("reverse_xy"),
         }],
     )
 
@@ -97,6 +107,7 @@ def generate_launch_description():
         parameters=[{
             "config_path": LaunchConfiguration("config_path"),
             "mode": LaunchConfiguration("mode"),
+            "worker_threads": LaunchConfiguration("worker_threads"),
         }],
     )
 
@@ -107,6 +118,8 @@ def generate_launch_description():
         config_arg,
         exposure_arg,
         gain_arg,
+        reverse_xy_arg,
+        workers_arg,
         mock_image_arg,
         hik_node,
         mv_node,

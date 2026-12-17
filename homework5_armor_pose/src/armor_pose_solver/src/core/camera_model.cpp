@@ -1,3 +1,8 @@
+/**
+ * @file camera_model.cpp
+ * @brief OpenCV camera.yml 标定参数加载与保存实现（统一强制转换为 CV_64F 精度）
+ */
+
 #include "pose_core/camera_model.hpp"
 
 #include <stdexcept>

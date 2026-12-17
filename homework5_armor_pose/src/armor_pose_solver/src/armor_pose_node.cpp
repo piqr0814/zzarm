@@ -1,3 +1,13 @@
+/**
+ * @file armor_pose_node.cpp
+ * @brief ROS 2 装甲板实时 PnP 位姿解算节点
+ *
+ * 工作流程：
+ *  1. 维护最近 16 帧原图的互斥环形缓冲（按 sec/nanosec 精确索引），确保调试绘图与上游检测属于严格同一瞬间画面；
+ *  2. 收到 /armor_detector/armors 后调用无状态 pose_core 求解相机光学系 rvec、tvec(m) 与重投影 RMS(px)；
+ *  3. 严格透传输入图像 header.stamp 与 frame_id，有效空帧正常发布空 poses 数组，并提供 /armor_pose/save_sample 同步留样。
+ */
+
 #include "pose_core/camera_model.hpp"
 #include "pose_core/pnp_solver.hpp"
 #include "pose_core/pose_visualizer.hpp"

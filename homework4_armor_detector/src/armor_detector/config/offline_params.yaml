@@ -15,6 +15,8 @@ traditional:
   color_diff_threshold: 20.0   # 外扩包络盒内 |R-B| 均值，可有效排除白色灯管与黑白图案
   color_sample_pad: 2
 
+  enable_pca_axis: true
+  enable_halo_color: true
   enable_subpixel_endpoint: true
   gradient_threshold_ratio: 0.45
 
@@ -27,6 +29,7 @@ traditional:
   max_rect_error_deg: 25.0
 
   enable_pattern_check: true   # 引入灯条间白色数字图案独立证据，排除场地灯柱与双光斑
+  enable_pattern_stretch: true
   pattern_min_p95: 90.0
   pattern_min_contrast: 45.0
   pattern_min_fg_ratio: 0.12
@@ -41,6 +44,8 @@ deep_learning:
   num_threads: 4
   pad_value: 114
   filter_purple: true
+  enable_180_fallback: true
+  border_clamp_margin_px: 10.0
 
 hybrid:
   roi_expand_x: 0.35
@@ -49,3 +54,4 @@ hybrid:
   max_refine_shift_ratio: 0.35
   max_refine_shift_px: 12.0
   min_roi_light_length: 5.0
+  enable_halo_color_verify: true
